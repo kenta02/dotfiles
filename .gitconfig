@@ -1,0 +1,3 @@
+[include]
+	# 名前とメールアドレスは ~/.gitconfig.local に書く（コミットしない）
+	path = ~/.gitconfig.local

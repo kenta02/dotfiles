@@ -1,0 +1,262 @@
+""""""""""""""""""""""""""""""
+" プラグイン（vim-plug）
+" 追加後は :PlugInstall、更新は :PlugUpdate
+""""""""""""""""""""""""""""""
+call plug#begin('~/.vim/plugged')
+" ファイル一覧
+Plug 'preservim/nerdtree'
+" 検索
+Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
+Plug 'junegunn/fzf.vim'
+" Git
+Plug 'tpope/vim-fugitive'
+Plug 'airblade/vim-gitgutter'
+" 表示（テーマ wombat は vim-airline-themes に含まれる）
+Plug 'vim-airline/vim-airline'
+Plug 'vim-airline/vim-airline-themes'
+" 編集
+Plug 'tpope/vim-surround'
+" 補完
+Plug 'neoclide/coc.nvim', { 'branch': 'release' }
+call plug#end()
+
+" 初回起動時に自動で入る coc.nvim の拡張機能
+let g:coc_global_extensions = ['coc-tsserver', 'coc-eslint', 'coc-prettier', 'coc-json']
+
+" 補完候補の選択と確定
+inoremap <silent><expr> <Tab> coc#pum#visible() ? coc#pum#next(1) : "\<Tab>"
+inoremap <silent><expr> <S-Tab> coc#pum#visible() ? coc#pum#prev(1) : "\<S-Tab>"
+inoremap <silent><expr> <CR> coc#pum#visible() ? coc#pum#confirm() : "\<CR>"
+
+"""""""""""""""""""""""""""
+" 各種オプションの設定
+""""""""""""""""""""""""""""""
+
+" 保存時の文字コード
+set fileencoding=utf-8
+
+ " 読み込み時の文字コードの自動判別. 左側が優先される
+ set fileencodings=ucs-bom,utf-8,euc-jp,cp932
+
+ " 改行コードの自動判別. 左側が優先される
+ set fileformats=unix,dos,mac
+
+ " □や○文字が崩れる問題を解決
+ set ambiwidth=double
+" インクリメンタルサーチを行う
+set incsearch
+
+" NERDTree を開閉する
+command! Tree NERDTreeToggle
+  "構文ハイライト
+syntax on
+"タイトルの表示
+set title
+ ""アンダーライン設定
+ set cursorline
+"マウス操作有効
+set mouse=a
+
+syntax enable
+
+
+set wrapscan
+
+" コマンドを画面最下部に表示する
+set showcmd
+
+autocmd ColorScheme * highlight LineNr ctermfg=239
+"colorscheme molokai
+
+" タグファイルの指定(でもタグジャンプは使ったことがない)
+set tags=~/.tags
+" スワップファイルは使わない(ときどき面倒な警告が出るだけで役に立ったことがない)
+set noswapfile
+" カーソルが何行目の何列目に置かれているかを表示する
+set ruler
+" コマンドラインに使われる画面上の行数
+set cmdheight=2
+" エディタウィンドウの末尾から2行目にステータスラインを常時表示させる
+set laststatus=2
+" ステータス行に表示させる情報の指定(どこからかコピペしたので細かい意味はわかっていない)
+set statusline=%<%f\ %m%r%h%w%{'['.(&fenc!=''?&fenc:&enc).']['.&ff.']'}%=%l,%c%V%8P
+" ステータス行に現在のgitブランチを表示する
+"set statusline+=%{fugitive#statusline()}
+set statusline+=%{exists('g:loaded_fugitive')?fugitive#statusline():''}
+
+"日本語化する"
+set helplang=ja
+
+" ウインドウのタイトルバーにファイルのパス情報等を表示する
+set title
+" コマンドラインモードで<Tab>キーによるファイル名補完を有効にする
+set wildmenu
+" 入力中のコマンドを表示する
+set showcmd
+" .swapファイルを作らない
+set noswapfile
+" バックアップファイルを作らない
+set nowritebackup
+" スクロールする時に下が見えるようにする
+set scrolloff=5
+
+
+set ignorecase " 検索パターンに大文字小文字を区別しない
+
+" バックアップをしない
+set nobackup
+" ビープ音を消す
+set belloff=all
+" OSのクリップボードを使う
+set clipboard=unnamed
+
+set browsedir=buffer
+" 小文字のみで検索したときに大文字小文字を無視する
+set smartcase
+" 検索結果をハイライト表示する
+" ESCキー2度押しでハイライトの切り替え
+nnoremap <silent><Esc><Esc> :<C-u>set nohlsearch!<CR>
+
+set hlsearch
+" 暗い背景色に合わせた配色にする
+set background=dark
+" タブ入力を複数の空白入力に置き換える
+set expandtab
+" 検索ワードの最初の文字を入力した時点で検索を開始する
+set incsearch
+" 保存されていないファイルがあるときでも別のファイルを開けるようにする
+set hidden
+" 不可視文字を表示する
+set list
+" タブと行の続きを可視化する
+set listchars=tab:>\ ,extends:<
+" 行番号を表示する
+set number
+" 対応する括弧やブレースを表示する
+set showmatch
+" 改行時に前の行のインデントを継続する
+set autoindent
+
+" 対応括弧に<と>のペアを追加
+set matchpairs& matchpairs+=<:>
+" 改行時に入力された行の末尾に合わせて次の行のインデントを増減する
+set smartindent
+" 画面上でタブ文字が占める幅の指定
+set tabstop=2
+" Vimが挿入するインデントの幅
+set shiftwidth=2
+" 行頭の余白内で Tab を打ち込むと、'shiftwidth' の数だけインデントする
+set smarttab
+" カーソルを行頭、行末で止まらないようにする
+set whichwrap=b,s,h,l,<,>,[,]
+" 構文毎に文字色を変化させる
+syntax on
+" カラースキーマの指定
+" colorscheme molokai
+" 256色対応
+set t_Co=256
+" 行番号の色
+"highlight LineNr ctermfg=darkyellow
+ set autoread
+
+ " 連続した空白に対してタブキーやバックスペースキーでカーソルが動く幅
+set softtabstop=2
+
+" 不可視文字を可視化(タブが「▸-」と表示される)
+set list listchars=tab:\▸\-
+
+" カーソルの左右移動で行末から次の行の行頭への移動が可能になる
+set whichwrap=b,s,h,l,<,>,[,],~
+
+" カーソルラインをハイライト"
+set cursorline
+
+" インサートモードでbackspaceを有効に
+set backspace=indent,eol,start
+" 入力モード中に素早くjjと入力した場合はESCとみなす
+inoremap jj <Esc>
+" ビジュアルモードの選択範囲を * で検索
+vnoremap <silent> * "vy/\V<C-r>=substitute(escape(@v, '\/'), "\n", '\\n', 'g')<CR><CR>
+" vを二回で行末まで選択
+vnoremap v $h
+" Ctrl + hjkl でウィンドウ間を移動
+nnoremap <C-h> <C-w>h
+nnoremap <C-j> <C-w>j
+nnoremap <C-k> <C-w>k
+nnoremap <C-l> <C-w>l
+" /{pattern}の入力中は「/」をタイプすると自動で「\/」が、
+" ?{pattern}の入力中は「?」をタイプすると自動で「\?」が 入力されるようになる
+cnoremap <expr> / getcmdtype() == '/' ? '\/' : '/'
+cnoremap <expr> ? getcmdtype() == '?' ? '\?' : '?'
+
+"ペースト設定
+if &term =~ "xterm"
+    let &t_SI .= "\e[?2004h"
+    let &t_EI .= "\e[?2004l"
+    let &pastetoggle = "\e[201~"
+
+    function XTermPasteBegin(ret)
+        set paste
+        return a:ret
+    endfunction
+
+    inoremap <special> <expr> <Esc>[200~ XTermPasteBegin("")
+endif
+
+" ステータスラインの表示内容強化
+
+set laststatus=2 " ステータスラインを常に表示
+set showmode " 現在のモードを表示
+set showcmd " 打ったコマンドをステータスラインの下に表示
+set ruler " ステータスラインの右側にカーソルの現在位置を表示する
+
+" 行が折り返し表示されていた場合、行単位ではなく表示行単位でカーソルを移動する
+nnoremap j gj
+nnoremap k gk
+nnoremap <down> gj
+nnoremap <up> gk
+
+" tagsジャンプの時に複数ある時は一覧表示
+"nnoremap <C-]> g<C-]>
+nnoremap <Leader>h :vsp<CR> :exe("tjump ".expand('<cword>'))<CR>
+nnoremap <Leader>k :split<CR> :exe("tjump ".expand('<cword>'))<CR>
+
+" 括弧の対応関係を一瞬表示する
+set showmatch
+source $VIMRUNTIME/macros/matchit.vim " Vimの「%」を拡張する "
+
+" コマンドモードの補完
+set wildmenu
+" 保存するコマンド履歴の数  "
+set history=5000
+
+
+autocmd FileType vue syntax sync fromstart
+
+
+
+"閉じタグ補完
+augroup MyXML
+  autocmd!
+  autocmd Filetype xml inoremap <buffer> </ </<C-x><C-o>
+  autocmd Filetype html inoremap <buffer> </ </<C-x><C-o>
+  autocmd Filetype eruby inoremap <buffer> </ </<C-x><C-o>
+augroup END
+
+
+
+"キー操作"
+let g:airline#extensions#tabline#enabled = 1
+nmap <C-p> <Plug>AirlineSelectPrevTab
+nmap <C-n> <Plug>AirlineSelectNextTab
+
+"vim-airlineの設定"
+let g:airline_theme = 'wombat'               " テーマの指定
+let g:airline#extensions#tabline#enabled = 1 " タブラインを表示
+let g:airline_powerline_fonts = 1            " Powerline Fontsを利用
+
+
+
+"dein.tomlの設定（気が向いたら）"
+
+"dein.tomlの設定（気が向いたら）end"
