@@ -1,38 +1,32 @@
 #!/bin/bash
+# このリポジトリの設定ファイルを $HOME にシンボリックリンクする。
+# 既存のファイルは <名前>.bak-日時 に退避する。
+set -eu
 
-set -u
+DOTFILES=$(cd "$(dirname "$0")" && pwd)
+STAMP=$(date +%Y%m%d-%H%M%S)
 
-# 実行場所のディレクトリを取得
-THIS_DIR=$(cd $(dirname $0); pwd)
+FILES=(
+  .zshrc
+  .zprofile
+  .gitconfig
+  .tigrc
+  .vim/vimrc
+  .vim/coc-settings.json
+  .config/wezterm/wezterm.lua
+  .config/starship.toml
+  .config/mise/config.toml
+)
 
-cd $THIS_DIR
-git submodule init
-git submodule update
-
-echo "start setup..."
-for f in .??*; do
-    [ "$f" = ".git" ] && continue
-    [ "$f" = ".gitconfig.local.template" ] && continue
-    [ "$f" = ".require_oh-my-zsh" ] && continue
-    [ "$f" = ".gitmodules" ] && continue
-
-    ln -snfv ~/dotfiles/"$f" ~/
+for f in "${FILES[@]}"; do
+  src="$DOTFILES/$f"
+  dest="$HOME/$f"
+  [ "$(readlink "$dest" || true)" = "$src" ] && continue
+  mkdir -p "$(dirname "$dest")"
+  if [ -e "$dest" ] || [ -L "$dest" ]; then
+    mv "$dest" "$dest.bak-$STAMP"
+    echo "backup: $dest.bak-$STAMP"
+  fi
+  ln -s "$src" "$dest"
+  echo "link:   $dest"
 done
-
-[ -e ~/.gitconfig.local ] || cp ~/dotfiles/.gitconfig.local.template ~/.gitconfig.local
-
-# emacs set up
-if which cask >/dev/null 2>&1; then
-  echo "setup .emacs.d..."
-  cd ${THIS_DIR}/.emacs.d
-  cask upgrade
-  cask install
-fi
-
-cat << END
-
-**************************************************
-DOTFILES SETUP FINISHED! bye.
-**************************************************
-
-END
