@@ -16,6 +16,7 @@ FILES=(
   .config/wezterm/wezterm.lua
   .config/starship.toml
   .config/mise/config.toml
+  .claude/statusline.sh
 )
 
 for f in "${FILES[@]}"; do

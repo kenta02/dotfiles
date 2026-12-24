@@ -35,6 +35,24 @@ pwsh -ExecutionPolicy Bypass -File $HOME\dotfiles\setup-windows.ps1
 zsh、tig、mise の設定と `Brewfile` は Mac 専用。
 フォントは必要に応じて手動で入れる。
 
+## Claude Code のステータスライン
+
+`.claude/statusline.sh` は Powerline 風の表示（リポジトリ、ブランチ、モデル、コンテキスト使用率）。
+`jq` と Nerd Font が必要。セットアップ後、`~/.claude/settings.json` に次を追加する。
+
+```json
+"statusLine": {
+  "type": "command",
+  "command": "bash ~/.claude/statusline.sh"
+}
+```
+
+Windows では `command` を次にする（`<ユーザー名>` は置き換える）。
+
+```
+C:/PROGRA~1/Git/bin/bash.exe C:/Users/<ユーザー名>/.claude/statusline.sh
+```
+
 ## 手動で行うこと
 
 - `gh auth login`、SSH 鍵の作成

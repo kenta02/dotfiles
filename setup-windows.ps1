@@ -5,7 +5,7 @@ $ErrorActionPreference = 'Stop'
 
 $packages = @(
     'Git.Git', 'vim.vim', 'wez.wezterm', 'Starship.Starship',
-    'OpenJS.NodeJS.LTS', 'junegunn.fzf', 'GitHub.cli', 'Microsoft.VisualStudioCode'
+    'OpenJS.NodeJS.LTS', 'junegunn.fzf', 'jqlang.jq', 'GitHub.cli', 'Microsoft.VisualStudioCode'
 )
 foreach ($id in $packages) {
     winget install --id $id --exact --accept-source-agreements --accept-package-agreements
@@ -22,6 +22,7 @@ $links = @{
     "$HOME\vimfiles\coc-settings.json"   = '.vim\coc-settings.json'
     "$HOME\.config\wezterm\wezterm.lua"  = '.config\wezterm\wezterm.lua'
     "$HOME\.config\starship.toml"        = '.config\starship.toml'
+    "$HOME\.claude\statusline.sh"        = '.claude\statusline.sh'
     "$($PROFILE.CurrentUserAllHosts)"    = 'powershell\profile.ps1'
 }
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
@@ -33,6 +34,13 @@ foreach ($dest in $links.Keys) {
     if ($item) { Move-Item -LiteralPath $dest -Destination "$dest.bak-$stamp" }
     New-Item -ItemType SymbolicLink -Path $dest -Target $src | Out-Null
     Write-Host "link: $dest"
+}
+
+# ~/.wezterm.lua があると .config 側より優先されるので退避する
+$oldWezterm = "$HOME\.wezterm.lua"
+if (Test-Path -LiteralPath $oldWezterm) {
+    Move-Item -LiteralPath $oldWezterm -Destination "$oldWezterm.bak-$stamp"
+    Write-Host "backup: $oldWezterm.bak-$stamp"
 }
 
 $plug = "$HOME\vimfiles\autoload\plug.vim"

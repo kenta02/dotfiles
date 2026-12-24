@@ -2,6 +2,8 @@
 brew "exiftool"
 # GitHub command-line tool
 brew "gh"
+# Lightweight and flexible command-line JSON processor
+brew "jq"
 # Polyglot runtime manager (asdf rust clone)
 brew "mise"
 # Open source relational database management system
