@@ -53,6 +53,9 @@ local act = wezterm.action
 local is_windows = wezterm.target_triple:find("windows") ~= nil
 
 if is_windows then
+  -- Mac の背景ぼかしに相当する効果 (Windows 11)
+  config.win32_system_backdrop = "Acrylic"
+
   -- フォント: Nerd Font (Powerline記号・アイコン) + 日本語は等幅のBIZ UDゴシック
   config.font = wezterm.font_with_fallback {
     "JetBrainsMono Nerd Font",
@@ -99,6 +102,16 @@ if is_windows then
     { key = 'J', mods = 'CTRL|ALT|SHIFT', action = act.AdjustPaneSize { 'Down', 5 } },
     { key = 'K', mods = 'CTRL|ALT|SHIFT', action = act.AdjustPaneSize { 'Up', 5 } },
     { key = 'L', mods = 'CTRL|ALT|SHIFT', action = act.AdjustPaneSize { 'Right', 5 } },
+
+    -- Mac と同じ操作 (Cmd を Alt に置き換え)
+    { key = 'd', mods = 'ALT', action = act.SplitHorizontal { domain = 'CurrentPaneDomain' } },
+    { key = 'D', mods = 'ALT|SHIFT', action = act.SplitVertical { domain = 'CurrentPaneDomain' } },
+    { key = 'LeftArrow', mods = 'CTRL|ALT', action = act.ActivatePaneDirection 'Left' },
+    { key = 'RightArrow', mods = 'CTRL|ALT', action = act.ActivatePaneDirection 'Right' },
+    { key = 'UpArrow', mods = 'CTRL|ALT', action = act.ActivatePaneDirection 'Up' },
+    { key = 'DownArrow', mods = 'CTRL|ALT', action = act.ActivatePaneDirection 'Down' },
+    { key = 'w', mods = 'ALT', action = act.CloseCurrentPane { confirm = true } },
+    { key = 'Enter', mods = 'ALT|SHIFT', action = act.TogglePaneZoomState },
   }
 else
   config.keys = {
