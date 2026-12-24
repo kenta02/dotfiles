@@ -35,6 +35,18 @@ pwsh -ExecutionPolicy Bypass -File $HOME\dotfiles\setup-windows.ps1
 zsh、tig、mise の設定と `Brewfile` は Mac 専用。
 フォントは必要に応じて手動で入れる。
 
+## WSL
+
+```sh
+git clone https://github.com/kenta02/dotfiles.git ~/dotfiles
+~/dotfiles/setup-wsl.sh
+```
+
+starship、Vim、Claude Code のステータスラインの設定をリンクする。
+starship と `jq` などは先に入れておく（足りないものは実行時に表示される）。
+`install.sh` は Mac 向けなので、WSL では使わない。
+アイコンの表示には、ターミナル側で Nerd Font の指定が必要。
+
 ## Claude Code のステータスライン
 
 `.claude/statusline.sh` は Powerline 風の表示（リポジトリ、ブランチ、モデル、コンテキスト使用率）。
